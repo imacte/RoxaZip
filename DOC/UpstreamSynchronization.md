@@ -10,17 +10,37 @@ future synchronization can be reviewed as a diff against a known point.
 | Component | Path | Revision |
 |---|---|---|
 | 7-Zip (mainline) | `CPP/7zip`, `C/` | 26.06 |
-| 7-Zip ZS (`mcmilk/7-Zip-zstd`) | `CPP/7zip`, `C/` | `430e33f6` ("Merge pull request #592 from sebres/upd-26.06", 2026-11-10) |
-| Zstandard | `C/zstd` | 1.5.7 |
+| 7-Zip ZS (`mcmilk/7-Zip-zstd`) | `CPP/7zip`, `C/` | `cc4b88d2` (2026-12-08) |
+| Zstandard | `C/zstd` | 1.6.0 |
 | Brotli | `C/brotli` | 1.2.1 |
-| LZ4 | `C/lz4` | 1.10.0 |
+| LZ4 | `C/lz4` | 1.11.1 |
 | LZ5 | `C/lz5` | 1.5 |
-| Lizard | `C/lizard` | 2.1 |
+| Lizard | `C/lizard` | 2.2 |
 | Fast LZMA2 | `C/fast-lzma2` | 1.0.1 |
-| darkmodelib | `DarkMode/lib` | git submodule |
+| darkmodelib | `DarkMode/lib` | `e8ec95ba` |
 
 The release version of the fork itself is 26.06 (7-Zip ZS release 1), see
 `C/7zVersion.h`.
+
+## 2026-12-12 synchronization
+
+Merged 7-Zip ZS through `cc4b88d2`, including Zstandard 1.6.0, Lizard 2.2
+and the extra Windows build targets. With `-all`, the build copies the
+standalone File Manager to `RoxaZipFMa.exe` alongside the regular
+`RoxaZipFM.exe`. The Windows `RoxaZipR.exe` target now includes the same
+Zstandard and FLZMA2 codecs as its GCC counterpart. LZ4 1.11.1 and the
+level 0 Copy selection fix were already present.
+
+The darkmodelib submodule advances from `b58eb027` to `e8ec95ba` with
+updates to common dialogs and Windows 10 control drawing. Windows targets
+that embed the library link `comdlg32.lib` for its font and color dialogs.
+
+MSVC 14.44 built all 26 Windows x64 outputs with dark mode enabled.
+The Tcl suite passed 49 tests on x64 with one architecture skip, and all
+50 tests on the x86 standalone console build. Zstandard and Lizard archives
+round-tripped between the previous and current versions in both native and
+7z containers. The full and minimal Windows consoles also exchanged 7z
+archives using Zstandard and FLZMA2.
 
 ## 2026-11-10 synchronization
 

@@ -43,6 +43,10 @@ Since the RoxaZip rename the shipped binaries carry RoxaZip file names:
 | `7z.sfx` / `7zCon.sfx` | `RoxaZip.sfx` / `RoxaZipCon.sfx` |
 | `7z.so` (Linux) | `RoxaZip.so` |
 
+The optional Windows `-all` build also produces `RoxaZipFMa.exe`
+(upstream `7zFMa.exe`, the standalone File Manager) and `RoxaZipRA.dll`
+(upstream `7zra.dll`).
+
 The Linux builds map the same way but drop the `.exe` suffix: `RoxaZip`,
 `RoxaZipA`, `RoxaZipR`, `RoxaZipZ` and `RoxaZip.so`.
 

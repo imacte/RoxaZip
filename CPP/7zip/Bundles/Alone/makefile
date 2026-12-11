@@ -256,39 +256,7 @@ LZ4_OBJS = \
   $O\lz4frame.obj \
   $O\lz4hc.obj \
 
-ZSTD_OBJS = \
-  $O\debug.obj \
-  $O\entropy_common.obj \
-  $O\error_private.obj \
-  $O\fse_compress.obj \
-  $O\fse_decompress.obj \
-  $O\hist.obj \
-  $O\huf_compress.obj \
-  $O\huf_decompress.obj \
-  $O\pool.obj \
-  $O\threading.obj \
-  $O\zstd_common.obj \
-  $O\zstd_compress.obj \
-  $O\zstd_compress_literals.obj \
-  $O\zstd_compress_sequences.obj \
-  $O\zstd_compress_superblock.obj \
-  $O\zstd_ddict.obj \
-  $O\zstd_decompress_block.obj \
-  $O\zstd_decompress.obj \
-  $O\zstd_double_fast.obj \
-  $O\zstd_fast.obj \
-  $O\zstd_lazy.obj \
-  $O\zstd_ldm.obj \
-  $O\zstd_preSplit.obj \
-  $O\zstd_opt.obj \
-  $O\zstd_v01.obj \
-  $O\zstd_v02.obj \
-  $O\zstd_v03.obj \
-  $O\zstd_v04.obj \
-  $O\zstd_v05.obj \
-  $O\zstd_v06.obj \
-  $O\zstd_v07.obj \
-  $O\zstdmt_compress.obj \
+!include "../../Zstd.mak"
 
 ZSTDMT_OBJS = \
   $O\lz4-mt_common.obj \

@@ -7,7 +7,7 @@ PROG = RoxaZipR.exe
 # NO_ASM_GNU=1
 # NO_ASM=1
 
-CFLAGS = $(CFLAGS) -DZ7_PROG_VARIANT_R
+CFLAGS = $(CFLAGS) -DZ7_PROG_VARIANT_R -DZSTD_MULTITHREAD
 # CONSOLE_VARIANT_FLAGS=-DZ7_PROG_VARIANT_R
 
 COMMON_OBJS = \
@@ -15,6 +15,7 @@ COMMON_OBJS = \
   $O\CRC.obj \
   $O\CrcReg.obj \
   $O\DynLimBuf.obj \
+  $O\MyWindows.obj \
   $O\IntToString.obj \
   $O\ListFileUtils.obj \
   $O\LzFindPrepare.obj \
@@ -30,6 +31,19 @@ COMMON_OBJS = \
   $O\Wildcard.obj \
   $O\XzCrc64Init.obj \
   $O\XzCrc64Reg.obj \
+  
+FASTLZMA2_OBJS = \
+  $O\dict_buffer.obj \
+  $O\fl2_common.obj \
+  $O\fl2_compress.obj \
+  $O\fl2_pool.obj \
+  $O\fl2_threading.obj \
+  $O\lzma2_enc.obj \
+  $O\radix_bitpack.obj \
+  $O\radix_mf.obj \
+  $O\radix_struct.obj \
+  $O\range_enc.obj \
+  $O\util.obj \
 
 WIN_OBJS = \
   $O\DLL.obj \
@@ -119,6 +133,10 @@ COMPRESS_OBJS = \
   $O\LzmaDecoder.obj \
   $O\LzmaEncoder.obj \
   $O\LzmaRegister.obj \
+  $O\FastLzma2Register.obj \
+  $O\ZstdDecoder.obj \
+  $O\ZstdEncoder.obj \
+  $O\ZstdRegister.obj \
   $O\XzDecoder.obj \
   $O\XzEncoder.obj \
 
@@ -171,11 +189,10 @@ C_OBJS = \
 
 COMMON_OBJS = \
   $(COMMON_OBJS) \
-  $O/XXH32Reg.o \
-  $O/XXH64Reg.o \
+  $O/XXH32Reg.obj \
+  $O/XXH64Reg.obj \
 
 HASHES_OBJS = \
-  $O\xxh_x86dispatch.obj \
   $O\xxhash.obj \
 
 !IF "$(PLATFORM)" == "x64" || "$(PLATFORM)" == "x86"
@@ -194,5 +211,6 @@ HASHES_OBJS = \
 !include "../../Sha256.mak"
 !include "../../Sha512.mak"
 !include "../../Sort.mak"
+!include "../../Zstd.mak"
 
 !include "../../7zip.mak"

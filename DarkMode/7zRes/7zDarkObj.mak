@@ -1,4 +1,6 @@
 !IFDEF WIN_CTRL_OBJS
+LIBS = $(LIBS) comdlg32.lib
+
 DARK_MODE_OBJS = \
   $O\Darkmodelib.obj \
   $O\DmlibColor.obj \
